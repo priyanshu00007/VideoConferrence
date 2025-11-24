@@ -1,0 +1,343 @@
+/* videoComponent.module.css */
+
+/* --- Global Layout --- */
+.mainContainer {
+  height: 100vh;
+  width: 100vw;
+  background-color: #121212; /* Deep Dark Background */
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Lobby (Join Screen) --- */
+.lobbyContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: radial-gradient(circle at center, #1f1f1f 0%, #0a0a0a 100%);
+}
+
+.lobbyCard {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 2.5rem;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.lobbyTitle {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lobbySubtitle {
+  color: #aaa;
+  margin-bottom: 2rem;
+}
+
+.previewContainer {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  background: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.previewVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* Mirror effect for local video */
+}
+
+.permissionInfo {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: #888;
+  text-align: left;
+  background: rgba(0,0,0,0.2);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+/* --- Main Meeting Area --- */
+.meetVideoContainer {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Video Grid Area */
+.videoGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  padding-bottom: 100px; /* Space for control bar */
+  overflow-y: auto;
+  align-content: center;
+  transition: all 0.3s ease;
+}
+
+/* Video Wrappers */
+.localVideoWrapper, .remoteVideoWrapper {
+  position: relative;
+  background: #222;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, border 0.2s ease;
+  border: 2px solid transparent;
+}
+
+/* Speaking/Active Speaker Glow */
+.localVideoWrapper:hover, .remoteVideoWrapper:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.pinnedVideo {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  height: 80vh; /* Dominates the view */
+  border: 2px solid #4ECDC4;
+}
+
+.localVideo, .remoteVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.localVideo {
+  transform: scaleX(-1); /* Mirror local view */
+}
+
+/* Overlays on Video */
+.videoLabel {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.videoControls {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.localVideoWrapper:hover .videoControls, 
+.remoteVideoWrapper:hover .videoControls {
+  opacity: 1;
+}
+
+.pinButton {
+  background: rgba(0,0,0,0.5) !important;
+  color: white !important;
+}
+
+.pinButton:hover {
+  background: rgba(255,255,255,0.2) !important;
+}
+
+.pinned {
+  color: #4ECDC4 !important;
+  background: rgba(255,255,255,0.9) !important;
+}
+
+/* --- Floating Control Dock --- */
+.controlsContainer {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: auto;
+}
+
+.buttonContainers {
+  display: flex;
+  gap: 1rem;
+  background: rgba(30, 30, 30, 0.85);
+  backdrop-filter: blur(12px);
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.controlButton {
+  color: white !important;
+  background: rgba(255,255,255,0.1) !important;
+  transition: all 0.2s !important;
+}
+
+.controlButton:hover {
+  background: rgba(255,255,255,0.2) !important;
+  transform: scale(1.1);
+}
+
+.buttonOff {
+  background: #FF4757 !important;
+  color: white !important;
+}
+
+.buttonActive {
+  background: #2ED573 !important;
+  color: white !important;
+}
+
+.endCallButton {
+  background: #FF4757 !important;
+  color: white !important;
+  width: 50px !important;
+  height: 50px !important;
+}
+
+.endCallButton:hover {
+  background: #ff6b81 !important;
+}
+
+/* --- Chat Sidebar (Slide-in) --- */
+.chatRoom {
+  width: 350px;
+  background: #1e1e1e;
+  border-left: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+}
+
+.chatHeader {
+  padding: 1.5rem;
+  border-bottom: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #252525;
+}
+
+.chatHeader h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.chatSecurityBadge {
+  font-size: 0.7rem;
+  color: #4ECDC4;
+  margin: 4px 0 0 0;
+}
+
+.chattingDisplay {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.messageItem {
+  padding: 0.8rem;
+  border-radius: 12px;
+  max-width: 85%;
+  word-wrap: break-word;
+  animation: fadeIn 0.3s ease;
+}
+
+.myMessage {
+  background: #007bff;
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+}
+
+.otherMessage {
+  background: #333;
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+
+.privateMessage {
+  border: 1px solid #d63384;
+  background: rgba(214, 51, 132, 0.1);
+}
+
+.messageSender {
+  font-size: 0.75rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.messageData {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.messageTime {
+  display: block;
+  text-align: right;
+  font-size: 0.65rem;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.chattingArea {
+  padding: 1rem;
+  border-top: 1px solid #333;
+  display: flex;
+  gap: 0.5rem;
+  background: #252525;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .meetVideoContainer {
+    flex-direction: column;
+  }
+  .chatRoom {
+    width: 100%;
+    height: 40%;
+    position: absolute;
+    bottom: 0;
+    z-index: 200;
+  }
+  .videoGrid {
+    padding-bottom: 150px;
+  }
+}

@@ -1,0 +1,1797 @@
+/* Main Container */
+.mainContainer {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  overflow: hidden;
+}
+
+/* Lobby Styles */
+.lobbyContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.lobbyCard {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lobbyTitle {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+  text-align: center;
+}
+
+.lobbySubtitle {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 30px 0;
+  text-align: center;
+}
+
+.previewContainer {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.previewVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.previewOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.previewAvatar {
+  width: 80px !important;
+  height: 80px !important;
+  font-size: 36px !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.usernameInput {
+  margin-bottom: 20px !important;
+}
+
+.joinButton {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  padding: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  font-size: 16px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+  transition: transform 0.2s !important;
+}
+
+.joinButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6) !important;
+}
+
+.joinButton:disabled {
+  background: #ccc !important;
+  box-shadow: none !important;
+}
+
+.permissionInfo {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #666;
+}
+
+.permissionInfo p {
+  margin: 5px 0;
+}
+
+/* Meeting Container */
+.meetVideoContainer {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #1a1a1a;
+  position: relative;
+}
+
+/* Video Grid */
+.videoGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+  padding: 10px;
+  overflow-y: auto;
+  background: #0f0f0f;
+}
+
+.localVideoWrapper,
+.remoteVideoWrapper {
+  position: relative;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s, border 0.2s;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.localVideoWrapper:hover,
+.remoteVideoWrapper:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* NEW: Pinned video styles */
+.pinnedVideo {
+  border: 3px solid #667eea !important;
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.6) !important;
+  order: -1;
+}
+
+.localVideo,
+.remoteVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.videoLabel {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  z-index: 2;
+}
+
+/* NEW: Video controls overlay */
+.videoControls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 3;
+}
+
+.localVideoWrapper:hover .videoControls,
+.remoteVideoWrapper:hover .videoControls {
+  opacity: 1;
+}
+
+.pinButton {
+  background: rgba(0, 0, 0, 0.6) !important;
+  color: white !important;
+  backdrop-filter: blur(10px) !important;
+  transition: all 0.3s !important;
+}
+
+.pinButton:hover {
+  background: rgba(102, 126, 234, 0.8) !important;
+  transform: scale(1.1);
+}
+
+.pinButton.pinned {
+  background: rgba(102, 126, 234, 0.9) !important;
+  color: white !important;
+}
+
+/* NEW: Fullscreen video styles */
+.localVideoWrapper:fullscreen,
+.remoteVideoWrapper:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  aspect-ratio: unset;
+}
+
+.localVideoWrapper:fullscreen .localVideo,
+.remoteVideoWrapper:fullscreen .remoteVideo {
+  object-fit: contain;
+  background: #000;
+}
+
+.localVideoWrapper:fullscreen .videoLabel,
+.remoteVideoWrapper:fullscreen .videoLabel {
+  font-size: 18px;
+  padding: 10px 20px;
+  bottom: 20px;
+  left: 20px;
+}
+
+.localVideoWrapper:fullscreen .videoControls,
+.remoteVideoWrapper:fullscreen .videoControls {
+  opacity: 1;
+  top: 20px;
+  right: 20px;
+}
+
+/* Controls */
+.controlsContainer {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.7));
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.buttonContainers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.controlButton {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  width: 56px !important;
+  height: 56px !important;
+  backdrop-filter: blur(10px) !important;
+  border: 2px solid rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+.controlButton:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+.buttonOff {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: rgba(239, 68, 68, 0.5) !important;
+}
+
+.buttonOff:hover {
+  background: rgba(239, 68, 68, 0.3) !important;
+}
+
+.buttonActive {
+  background: rgba(59, 130, 246, 0.3) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+.endCallButton {
+  background: rgba(239, 68, 68, 0.9) !important;
+  color: white !important;
+  width: 56px !important;
+  height: 56px !important;
+  border: 2px solid rgba(239, 68, 68, 1) !important;
+  transition: all 0.3s ease !important;
+}
+
+.endCallButton:hover {
+  background: rgba(220, 38, 38, 1) !important;
+  transform: scale(1.1);
+}
+
+/* Chat Styles */
+.chatRoom {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  bottom: 100px;
+  width: 360px;
+  z-index: 200;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.chatContainer {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.chatHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 16px 16px 0 0;
+}
+
+.chatHeader h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.chatHeader button {
+  color: white !important;
+}
+
+.chattingDisplay {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f9fafb;
+}
+
+.chattingDisplay::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chattingDisplay::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chattingDisplay::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.messageItem {
+  padding: 12px 16px;
+  border-radius: 12px;
+  max-width: 80%;
+  animation: messageAppear 0.2s ease-out;
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.myMessage {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.otherMessage {
+  align-self: flex-start;
+  background: white;
+  border: 1px solid #e0e0e0;
+  color: #1a1a1a;
+}
+
+.messageSender {
+  font-weight: 600;
+  font-size: 12px;
+  margin: 0 0 4px 0;
+  opacity: 0.9;
+}
+
+.messageData {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.noMessages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.noMessages p {
+  margin: 4px 0;
+}
+
+.noMessages p:first-child {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.chattingArea {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+  background: white;
+  border-top: 1px solid #e0e0e0;
+  border-radius: 0 0 16px 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .videoGrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .chatRoom {
+    right: 0;
+    left: 0;
+    top: 0;
+    bottom: 80px;
+    width: 100%;
+    padding: 10px;
+  }
+
+  .lobbyCard {
+    padding: 30px 20px;
+  }
+
+  .buttonContainers {
+    gap: 8px;
+  }
+
+  .controlButton,
+  .endCallButton {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .videoControls {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .videoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1025px) {
+  .videoGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1400px) {
+  .videoGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+/* Add to your existing CSS file */
+
+.chatHeaderActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.clearChatButton {
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: all 0.3s !important;
+}
+
+.clearChatButton:hover {
+  color: white !important;
+  background: rgba(239, 68, 68, 0.2) !important;
+  transform: scale(1.1);
+}
+
+.clearChatConfirm {
+  color: white !important;
+  background: rgba(239, 68, 68, 0.9) !important;
+  animation: pulse 0.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.clearConfirmBanner {
+  background: rgba(239, 68, 68, 0.1);
+  border-left: 3px solid #ef4444;
+  padding: 10px 16px;
+  margin: 0;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.clearConfirmBanner p {
+  margin: 0;
+  font-size: 13px;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.chatSecurityBadge {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 2px 0 0 0;
+  font-weight: 400;
+}
+
+/* Participants Drawer */
+.participantsList {
+  width: 320px;
+  height: 100%;
+  background: #1a1a1a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.participantsHeader {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.participantsHeader h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.participantsListContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 0;
+}
+
+.participantItem {
+  padding: 12px 20px !important;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.participantItem:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.participantName {
+  font-weight: 500;
+  font-size: 1rem;
+  color: white;
+}
+
+.youBadge {
+  color: #667eea;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.selfAvatar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.participantAvatar {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.messageButton {
+  background: rgba(102, 126, 234, 0.2) !important;
+  color: #667eea !important;
+}
+
+.messageButton:hover {
+  background: rgba(102, 126, 234, 0.3) !important;
+}
+
+/* Private Message Styling */
+.privateMessage {
+  border-left: 3px solid #9333ea !important;
+  background: rgba(147, 51, 234, 0.1) !important;
+}
+
+.privateLabel {
+  color: #9333ea;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.privateMessageBanner {
+  background: rgba(147, 51, 234, 0.1);
+  border-left: 3px solid #9333ea;
+  padding: 10px 16px;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.privateMessageBanner p {
+  margin: 0;
+  font-size: 13px;
+  color: #9333ea;
+  font-weight: 500;
+}
+
+.cancelPrivate {
+  color: #9333ea !important;
+}
+
+/* Participant Count Badge */
+.participantBadge {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s;
+}
+
+.participantBadge:hover {
+  background: rgba(102, 126, 234, 0.9);
+  transform: scale(1.05);
+}
+
+.participantBadge svg {
+  font-size: 1.2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .participantsList {
+    width: 280px;
+  }
+
+  .participantBadge {
+    top: 10px;
+    right: 10px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+}
+
+/* working with pin */
+/* .mainContainer {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  overflow: hidden;
+}
+
+.lobbyContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.lobbyCard {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lobbyTitle {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+  text-align: center;
+}
+
+.lobbySubtitle {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 30px 0;
+  text-align: center;
+}
+
+.previewContainer {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.previewVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.previewOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.previewAvatar {
+  width: 80px !important;
+  height: 80px !important;
+  font-size: 36px !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.usernameInput {
+  margin-bottom: 20px !important;
+}
+
+.joinButton {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  padding: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  font-size: 16px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+  transition: transform 0.2s !important;
+}
+
+.joinButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6) !important;
+}
+
+.joinButton:disabled {
+  background: #ccc !important;
+  box-shadow: none !important;
+}
+
+.permissionInfo {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #666;
+}
+
+.permissionInfo p {
+  margin: 5px 0;
+}
+
+.meetVideoContainer {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #1a1a1a;
+  position: relative;
+}
+
+.videoGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+  padding: 10px;
+  overflow-y: auto;
+  background: #0f0f0f;
+}
+
+.localVideoWrapper,
+.remoteVideoWrapper {
+  position: relative;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s, border 0.2s;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.localVideoWrapper:hover,
+.remoteVideoWrapper:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.pinnedVideo {
+  border: 3px solid #667eea !important;
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.6) !important;
+  order: -1;
+}
+
+.localVideo,
+.remoteVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.videoLabel {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  z-index: 2;
+}
+
+.videoControls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 3;
+}
+
+.localVideoWrapper:hover .videoControls,
+.remoteVideoWrapper:hover .videoControls {
+  opacity: 1;
+}
+
+.pinButton {
+  background: rgba(0, 0, 0, 0.6) !important;
+  color: white !important;
+  backdrop-filter: blur(10px) !important;
+  transition: all 0.3s !important;
+}
+
+.pinButton:hover {
+  background: rgba(102, 126, 234, 0.8) !important;
+  transform: scale(1.1);
+}
+
+.pinButton.pinned {
+  background: rgba(102, 126, 234, 0.9) !important;
+  color: white !important;
+}
+
+.localVideoWrapper:fullscreen,
+.remoteVideoWrapper:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  aspect-ratio: unset;
+}
+
+.localVideoWrapper:fullscreen .localVideo,
+.remoteVideoWrapper:fullscreen .remoteVideo {
+  object-fit: contain;
+  background: #000;
+}
+
+.localVideoWrapper:fullscreen .videoLabel,
+.remoteVideoWrapper:fullscreen .videoLabel {
+  font-size: 18px;
+  padding: 10px 20px;
+  bottom: 20px;
+  left: 20px;
+}
+
+.localVideoWrapper:fullscreen .videoControls,
+.remoteVideoWrapper:fullscreen .videoControls {
+  opacity: 1;
+  top: 20px;
+  right: 20px;
+}
+
+.controlsContainer {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.7));
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.buttonContainers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.controlButton {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  width: 56px !important;
+  height: 56px !important;
+  backdrop-filter: blur(10px) !important;
+  border: 2px solid rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+.controlButton:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+.buttonOff {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: rgba(239, 68, 68, 0.5) !important;
+}
+
+.buttonOff:hover {
+  background: rgba(239, 68, 68, 0.3) !important;
+}
+
+.buttonActive {
+  background: rgba(59, 130, 246, 0.3) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+.endCallButton {
+  background: rgba(239, 68, 68, 0.9) !important;
+  color: white !important;
+  width: 56px !important;
+  height: 56px !important;
+  border: 2px solid rgba(239, 68, 68, 1) !important;
+  transition: all 0.3s ease !important;
+}
+
+.endCallButton:hover {
+  background: rgba(220, 38, 38, 1) !important;
+  transform: scale(1.1);
+}
+
+.chatRoom {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  bottom: 100px;
+  width: 360px;
+  z-index: 200;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.chatContainer {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.chatHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 16px 16px 0 0;
+}
+
+.chatHeader h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.chatHeader button {
+  color: white !important;
+}
+
+.chattingDisplay {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f9fafb;
+}
+
+.chattingDisplay::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chattingDisplay::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chattingDisplay::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.messageItem {
+  padding: 12px 16px;
+  border-radius: 12px;
+  max-width: 80%;
+  animation: messageAppear 0.2s ease-out;
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.myMessage {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.otherMessage {
+  align-self: flex-start;
+  background: white;
+  border: 1px solid #e0e0e0;
+  color: #1a1a1a;
+}
+
+.messageSender {
+  font-weight: 600;
+  font-size: 12px;
+  margin: 0 0 4px 0;
+  opacity: 0.9;
+}
+
+.messageData {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.noMessages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.noMessages p {
+  margin: 4px 0;
+}
+
+.noMessages p:first-child {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.chattingArea {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+  background: white;
+  border-top: 1px solid #e0e0e0;
+  border-radius: 0 0 16px 16px;
+}
+
+@media (max-width: 768px) {
+  .videoGrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .chatRoom {
+    right: 0;
+    left: 0;
+    top: 0;
+    bottom: 80px;
+    width: 100%;
+    padding: 10px;
+  }
+
+  .lobbyCard {
+    padding: 30px 20px;
+  }
+
+  .buttonContainers {
+    gap: 8px;
+  }
+
+  .controlButton,
+  .endCallButton {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .videoControls {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .videoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1025px) {
+  .videoGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1400px) {
+  .videoGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+} */
+
+/* complete code */
+/* Main Container */
+/* .mainContainer {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  overflow: hidden;
+}
+.lobbyContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.lobbyCard {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lobbyTitle {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+  text-align: center;
+}
+
+.lobbySubtitle {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 30px 0;
+  text-align: center;
+}
+
+.previewContainer {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.previewVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.previewOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.previewAvatar {
+  width: 80px !important;
+  height: 80px !important;
+  font-size: 36px !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.usernameInput {
+  margin-bottom: 20px !important;
+}
+
+.joinButton {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  padding: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  font-size: 16px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+  transition: transform 0.2s !important;
+}
+
+.joinButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6) !important;
+}
+
+.joinButton:disabled {
+  background: #ccc !important;
+  box-shadow: none !important;
+}
+
+.permissionInfo {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #666;
+}
+
+.permissionInfo p {
+  margin: 5px 0;
+}
+
+.meetVideoContainer {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #1a1a1a;
+  position: relative;
+}
+
+.videoGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+  padding: 10px;
+  overflow-y: auto;
+  background: #0f0f0f;
+}
+
+.localVideoWrapper,
+.remoteVideoWrapper {
+  position: relative;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.localVideoWrapper:hover,
+.remoteVideoWrapper:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.localVideo,
+.remoteVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.videoLabel {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+}
+
+.controlsContainer {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.7));
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.buttonContainers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.controlButton {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  width: 56px !important;
+  height: 56px !important;
+  backdrop-filter: blur(10px) !important;
+  border: 2px solid rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+.controlButton:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+.buttonOff {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: rgba(239, 68, 68, 0.5) !important;
+}
+
+.buttonOff:hover {
+  background: rgba(239, 68, 68, 0.3) !important;
+}
+
+.buttonActive {
+  background: rgba(59, 130, 246, 0.3) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+.endCallButton {
+  background: rgba(239, 68, 68, 0.9) !important;
+  color: white !important;
+  width: 56px !important;
+  height: 56px !important;
+  border: 2px solid rgba(239, 68, 68, 1) !important;
+  transition: all 0.3s ease !important;
+}
+
+.endCallButton:hover {
+  background: rgba(220, 38, 38, 1) !important;
+  transform: scale(1.1);
+}
+
+.chatRoom {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  bottom: 100px;
+  width: 360px;
+  z-index: 200;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.chatContainer {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.chatHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 16px 16px 0 0;
+}
+
+.chatHeader h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.chatHeader button {
+  color: white !important;
+}
+
+.chattingDisplay {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f9fafb;
+}
+
+.chattingDisplay::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chattingDisplay::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chattingDisplay::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.messageItem {
+  padding: 12px 16px;
+  border-radius: 12px;
+  max-width: 80%;
+  animation: messageAppear 0.2s ease-out;
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.myMessage {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.otherMessage {
+  align-self: flex-start;
+  background: rgb(19, 16, 16);
+  border: 1px solid #e0e0e0;
+}
+
+.messageSender {
+  font-weight: 600;
+  font-size: 12px;
+  margin: 0 0 4px 0;
+  opacity: 0.9;
+}
+
+.messageData {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.noMessages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.noMessages p {
+  margin: 4px 0;
+}
+
+.noMessages p:first-child {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.chattingArea {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+  background: white;
+  border-top: 1px solid #e0e0e0;
+  border-radius: 0 0 16px 16px;
+}
+
+@media (max-width: 768px) {
+  .videoGrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .chatRoom {
+    right: 0;
+    left: 0;
+    top: 0;
+    bottom: 80px;
+    width: 100%;
+    padding: 10px;
+  }
+
+  .lobbyCard {
+    padding: 30px 20px;
+  }
+
+  .buttonContainers {
+    gap: 8px;
+  }
+
+  .controlButton,
+  .endCallButton {
+    width: 48px !important;
+    height: 48px !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .videoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1025px) {
+  .videoGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1400px) {
+  .videoGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+} */
+/* .meetVideoContainer {
+  position: relative;
+  height: 100vh;
+  background: rgb(1, 4, 48);
+}
+
+.meetUserVideo {
+  position: absolute;
+  bottom: 10vh;
+  height: 20vh;
+  width: auto;
+  left: 20;
+  border-radius: 20px;
+}
+
+.buttonContainers {
+  position: absolute;
+  width: 100vw;
+  bottom: 0;
+  text-align: center;
+}
+
+.buttonContainers svg {
+  font-size: 3rem;
+}
+
+.conferenceView {
+  display: flex;
+
+  padding: 10px;
+  gap: 10px;
+
+}
+
+.conferenceView  video {
+  width: 20vw;
+  height: 20vh;
+  min-width: 20vw;
+  border-radius: 10px;
+}
+
+.chatRoom {
+  position: absolute;
+  height: 90vh;
+  right: 0;
+  background: white;
+  border-radius: 10px;
+  width: 30vw;
+  padding-inline: 20px;
+}
+
+.chatContainer {
+  position: relative;
+  height: 100%;
+}
+
+.chattingArea {
+  position: absolute;
+  bottom: 0;
+} */
+
+/* styles/videoComponent.module.css */
+.meetVideoContainer {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #1a1a1a;
+  position: relative;
+}
+
+.participantBadge {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.participantBadge:hover {
+  background: rgba(102, 126, 234, 0.9);
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .participantBadge {
+    top: 10px;
+    right: 10px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+}

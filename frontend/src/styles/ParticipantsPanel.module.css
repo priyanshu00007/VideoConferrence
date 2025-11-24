@@ -1,0 +1,73 @@
+/* styles/ParticipantsPanel.module.css */
+.participantsList {
+  width: 320px;
+  height: 100%;
+  background: #1a1a1a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.participantsHeader {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.participantsHeader button {
+  color: white !important;
+}
+
+.participantsListContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 0;
+}
+
+.participantItem {
+  padding: 12px 20px !important;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.participantItem:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.participantName {
+  font-weight: 500;
+  font-size: 1rem;
+  color: white;
+}
+
+.youBadge {
+  color: #667eea;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.selfAvatar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.participantAvatar {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.messageButton {
+  background: rgba(102, 126, 234, 0.2) !important;
+  color: #667eea !important;
+}
+
+.messageButton:hover {
+  background: rgba(102, 126, 234, 0.3) !important;
+}
+
+@media (max-width: 768px) {
+  .participantsList {
+    width: 280px;
+  }
+}
